@@ -8,15 +8,24 @@ if participantsNo < 1: #if number of participants less than 1, stop program
     exit()
 
 participants = []
+tracks = set([])
 
 for i in range(participantsNo):
     name = input("Enter Participant name: ")
     track = input("Enter Participant track: ")
     participant = {"name": name, "track": track}
     participants.append(participant)
+    tracks.add(track)
 
+#Prints list of registered participant names and tracks
 print("\nRegistered Participants:")
 idx = 0
 for participant in participants:
     idx += 1
     print(f"{idx}. {participant['name']} - {participant['track']}")
+
+print("\nTracks offered in this event:", end=' ')
+print(", ".join(tracks))
+
+if len(tracks) < 2:
+    print("Not enough variety in tracks.")
