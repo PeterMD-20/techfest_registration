@@ -42,3 +42,16 @@ for participant in participants:
 
 print("\nDuplicate names found: ", end='')
 print(", ".join(duplicates))
+
+trackcounts = {}
+
+for participant in participants:
+    track = participant['track']
+    if track in trackcounts:
+        trackcounts[track] += 1
+    else:
+        trackcounts[track] = 1
+
+print("\nParticipants per Track: ")
+for track in trackcounts:
+    print(f"{track}: {trackcounts[track]}")
