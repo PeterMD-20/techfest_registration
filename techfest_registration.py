@@ -29,3 +29,16 @@ print(", ".join(tracks))
 
 if len(tracks) < 2:
     print("Not enough variety in tracks.")
+
+seen = set()
+duplicates = set()
+
+for participant in participants:
+    name = participant['name']
+    if name in seen:
+        duplicates.add(name)
+    else:
+        seen.add(name)
+
+print("\nDuplicate names found: ", end='')
+print(", ".join(duplicates))
